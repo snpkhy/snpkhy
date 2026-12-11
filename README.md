@@ -1,5 +1,7 @@
 <p align="center">
-  <img src="./assets/header.svg" alt="claude &quot;who is vlad?&quot; — Vlad Sapozhnyk, AI-native Product Engineer" width="100%"/>
+  <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283">
+    <img src="./assets/header.svg" alt="claude &quot;who is vlad?&quot; — Vlad Sapozhnyk, AI-native Product Engineer" width="100%"/>
+  </a>
 </p>
 
 <p align="center">
@@ -27,7 +29,7 @@ const vlad = {
 
 ### `$ git log --oneline --impact`
 
-| | |
+| Where | Impact |
 |---|---|
 | 🧠 **Inkitt** | Refactored Galatea's recommendation system **in one day with AI agents** → **−$3,000/month** infra, **+3% RPI** |
 | ⚡ **OBRIO by Genesis** | Rebuilt funnel delivery around code + AI → **8h → 2h**, shipped **50+** production funnels |
@@ -69,7 +71,7 @@ const vlad = {
 
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=snpkhy&background=1C1F3A&border=4A4D6B&stroke=4A4D6B&ring=A78BFA&fire=A78BFA&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=A78BFA&sideLabels=C4B5FD&dates=8B8FB0&border_radius=12&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub streak" width="49%"/>
-  <img src="https://github-readme-stats.vercel.app/api?username=snpkhy&show_icons=true&include_all_commits=true&count_private=true&bg_color=1c1f3a&title_color=a78bfa&text_color=e6e7f0&icon_color=a78bfa&border_color=4a4d6b&border_radius=12" alt="GitHub stats" width="49%"/>
+  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/stats.svg" alt="GitHub stats" width="49%"/>
 </p>
 
 <p align="center">
@@ -86,6 +88,11 @@ const vlad = {
 ---
 
 <p align="center">
-  <code>❯ claude "what's next?"</code><br/>
-  <sub>⏺ building AI-native products that people actually use — open to new opportunities, say hi 👋</sub>
+  <img src="./assets/footer.svg" alt="claude &quot;what's next?&quot; — building AI-native products that people actually use; open to new opportunities" width="100%"/>
+</p>
+
+<p align="center">
+  <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283">LinkedIn</a> ·
+  <a href="https://t.me/snpkhy">Telegram</a> ·
+  <a href="mailto:vlad.sapozhnyk@gmail.com">vlad.sapozhnyk@gmail.com</a>
 </p>
