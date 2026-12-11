@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300">
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'DejaVu Sans Mono', Menlo, Consolas, monospace; }
+    .sans { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .l { opacity: 0; animation: show .01s forwards; }
+    .l1 { animation-delay: .4s; } .l2 { animation-delay: 1.6s; } .l3 { animation-delay: 2.1s; }
+    .l4 { animation-delay: 2.6s; } .l5 { animation-delay: 3.1s; } .l6 { animation-delay: 3.6s; }
+    .l7 { animation-delay: 4.3s; }
+    @keyframes show { to { opacity: 1; } }
+    .type { clip-path: inset(0 100% 0 0); animation: typing 1s steps(28) .5s forwards; }
+    @keyframes typing { to { clip-path: inset(0 0 0 0); } }
+    .cursor { animation: blink 1s step-end infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .glow { animation: pulse 4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: .7; } }
+  </style>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1f3a"/><stop offset="1" stop-color="#14162b"/>
+    </linearGradient>
+    <radialGradient id="g" cx=".85" cy=".2" r=".6">
+      <stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="300" rx="16" fill="url(#bg)"/>
+  <rect class="glow" width="900" height="300" rx="16" fill="url(#g)"/>
+  <rect x=".5" y=".5" width="899" height="299" rx="15.5" fill="none" stroke="#4a4d6b"/>
+
+  <!-- window bar -->
+  <circle cx="28" cy="26" r="6" fill="#ff5f57"/><circle cx="48" cy="26" r="6" fill="#febc2e"/><circle cx="68" cy="26" r="6" fill="#28c840"/>
+  <text x="450" y="30" text-anchor="middle" class="mono" font-size="12" fill="#8b8fb0">vlad@kyiv — ~/snpkhy — claude</text>
+  <line x1="0" y1="48" x2="900" y2="48" stroke="#2e3152"/>
+
+  <!-- prompt -->
+  <g class="mono" font-size="16">
+    <text x="32" y="88" class="l l1"><tspan fill="#a78bfa">❯</tspan></text>
+    <text x="52" y="88" class="type" fill="#ffffff">claude "who is vlad?"</text>
+
+    <text x="32" y="124" class="l l2" fill="#8b8fb0">⏺ <tspan fill="#ffffff" font-weight="700">Vlad Sapozhnyk</tspan> — AI-native Product Engineer · Kyiv 🇺🇦</text>
+    <text x="32" y="152" class="l l3" fill="#8b8fb0">  ⎿ ships end-to-end: <tspan fill="#c4b5fd">idea → spec → agents → prod</tspan></text>
+    <text x="32" y="180" class="l l4" fill="#8b8fb0">  ⎿ recs refactor in <tspan fill="#ffffff">1 day</tspan> · <tspan fill="#86efac">−$3K/mo infra</tspan> · <tspan fill="#86efac">+3% RPI</tspan></text>
+    <text x="32" y="208" class="l l5" fill="#8b8fb0">  ⎿ stack: <tspan fill="#c4b5fd">TypeScript · React (Native) · Go · Python · Node · .NET</tspan></text>
+    <text x="32" y="236" class="l l6" fill="#8b8fb0">  ⎿ daily driver: <tspan fill="#c4b5fd">Claude Code</tspan> + custom skills &amp; sub-agents</text>
+
+    <text x="32" y="272" class="l l7"><tspan fill="#a78bfa">❯</tspan> <tspan class="cursor" fill="#ffffff">▍</tspan></text>
+  </g>
+</svg>
