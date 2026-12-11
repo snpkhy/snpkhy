@@ -1,6 +1,6 @@
 name: Profile cards
 
-# Builds the snake + GitHub stats card and publishes them to the `output` branch,
+# Builds the snake, GitHub stats card and activity graph and publishes them to the `output` branch,
 # so the README never depends on rate-limited public card services.
 on:
   schedule:
@@ -21,6 +21,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - uses: actions/checkout@v4
+
+      - name: Activity graph
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/activity_graph.py "${{ github.repository_owner }}" dist/activity.svg 31
+
       - name: Snake
         uses: Platane/snk/svg-only@v3
         with:
@@ -40,7 +47,7 @@ jobs:
           # (scopes: repo, read:user) as the GH_STATS_TOKEN repository secret.
           token: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
           options: >-
-            username=${{ github.repository_owner }}&show_icons=true&include_all_commits=true&border_radius=12&bg_color=1c1f3a&title_color=a78bfa&text_color=e6e7f0&icon_color=a78bfa&border_color=4a4d6b&ring_color=a78bfa
+            username=${{ github.repository_owner }}&show_icons=true&card_width=495&include_all_commits=true&border_radius=12&bg_color=1c1f3a&title_color=a78bfa&text_color=e6e7f0&icon_color=a78bfa&border_color=4a4d6b&ring_color=a78bfa
 
       - name: Publish to `output` branch
         uses: crazy-max/ghaction-github-pages@v4
