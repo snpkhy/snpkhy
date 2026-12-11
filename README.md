@@ -1,72 +1,98 @@
-<h1 align="center">Hi, I'm Vlad 👋</h1>
-<h3 align="center">Product Engineer · Full-Stack · AI-native</h3>
-
-<p align="center">
-  I ship products end-to-end — from idea to production. Full-stack across
-  <b>React / Next.js / TypeScript</b> on the front-end and
-  <b>Node.js · .NET · Python · Go</b> on the back-end, with AI as a core part of how I build.
-</p>
-
 <p align="center">
   <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
+    <img src="./assets/header.svg" alt="claude &quot;who is vlad?&quot; — Vlad Sapozhnyk, AI-native Product Engineer" width="100%"/>
   </a>
-  <a href="mailto:vlad.sapozhnyk@gmail.com">
-    <img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"/>
-  </a>
+</p>
+
+<p align="center">
+  <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283"><img src="https://img.shields.io/badge/LinkedIn-1c1f3a?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn"/></a>
+  <a href="https://t.me/snpkhy"><img src="https://img.shields.io/badge/Telegram-1c1f3a?style=for-the-badge&logo=telegram&logoColor=a78bfa" alt="Telegram"/></a>
+  <a href="mailto:vlad.sapozhnyk@gmail.com"><img src="https://img.shields.io/badge/Email-1c1f3a?style=for-the-badge&logo=gmail&logoColor=a78bfa" alt="Email"/></a>
+  <img src="https://komarev.com/ghpvc/?username=snpkhy&label=profile%20views&color=7c3aed&style=for-the-badge" alt="profile views"/>
 </p>
 
 ---
 
-### 🚀 What I do
+### `~/about.ts`
 
-- 🧩 **Own products end-to-end** — from idea to production, front-end to back-end.
-- ⚡ **Optimise for measurable outcomes** — cut new-funnel delivery **8h → 2h (~4×)**, scaled real-time video processing **20 → 100 cameras** per instance and detection latency **~1 min → ~3s**.
-- 🤖 **AI-native developer** — daily driver of Claude Code and agentic tools (Codex, Cursor, Antigravity, Emdash, SupaCode, Orca); spec-driven & multi-agent workflows, custom skills/commands.
-- 🏆 **Competitive background** — 🥇 1st place SoftServe (2023) · 🥈 2nd place Kyiv Regional (2024).
-- 🎓 **Frontend School by Genesis (2025)** — selective program, 36 accepted out of 1,200 (~3%).
+```ts
+const vlad = {
+  role:      "AI-native Product Engineer",
+  based:     "Kyiv, Ukraine 🇺🇦",
+  now:       ["Covent IT — AI Fullstack Engineer", "Inkitt — Recommendations (Galatea · Inkitt · CandyJar)"],
+  studying:  "BSc Software Engineering @ Taras Shevchenko National University of Kyiv",
+  workflow:  ["Claude Code", "custom skills", "sub-agents", "spec-driven dev", "multi-agent orchestration"],
+  optimises: "for outcomes, not lines of code",
+  askMeAbout: ["recommendation systems", "agentic workflows", "shipping fast without breaking prod"],
+};
+```
 
----
+### `$ git log --oneline --impact`
 
-### 🛠️ Tech Stack
-
-**Frontend**
-
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat&logo=typescript&logoColor=white)
-![Redux](https://img.shields.io/badge/Redux-764ABC?style=flat&logo=redux&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=flat&logo=tailwindcss&logoColor=white)
-
-**Backend**
-
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat&logo=node.js&logoColor=white)
-![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat&logo=nestjs&logoColor=white)
-![.NET](https://img.shields.io/badge/.NET-512BD4?style=flat&logo=dotnet&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat&logo=python&logoColor=white)
-![Go](https://img.shields.io/badge/Go-00ADD8?style=flat&logo=go&logoColor=white)
-![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat&logo=graphql&logoColor=white)
-
-**Data & Infra**
-
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-47A248?style=flat&logo=mongodb&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)
-![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat&logo=kubernetes&logoColor=white)
-![GCP](https://img.shields.io/badge/GCP-4285F4?style=flat&logo=googlecloud&logoColor=white)
+| Where | Impact |
+|---|---|
+| 🧠 **Inkitt** | Refactored Galatea's recommendation system **in one day with AI agents** → **−$3,000/month** infra, **+3% RPI** |
+| ⚡ **OBRIO by Genesis** | Rebuilt funnel delivery around code + AI → **8h → 2h**, shipped **50+** production funnels |
+| 🎥 **I.C.E.** | Re-architected real-time video pipeline → **20 → 100 cameras** per instance, latency **~1 min → ~3s** |
+| 🏆 **Competitions** | 🥇 SoftServe 2023 · 🥈 Kyiv Regional 2024 |
 
 ---
 
-### 📌 Featured Projects
+### `$ ls ~/projects`
 
-| Project | Description | Stack |
+| Project | What it is | Stack |
 |---|---|---|
-| [**track-manager**](https://github.com/snpkhy/track-manager) | Music platform — search, filter, CRUD & audio playback with a rich client UI | React · TypeScript · Apollo GraphQL · Zustand · Vite |
-| [**phishing-detector**](https://github.com/vovikLXUS/phishing-detector) | Browser extension + service scanning emails for phishing (algorithmic + AI), **90–95% accuracy** — led as Team Lead | FastAPI · PostgreSQL · Ollama · SQLAlchemy |
-| [**medboard**](https://github.com/snpkhy/medboard) | Job-search platform for medical professionals — clean, responsive UI | TypeScript · React |
-| [**social_network**](https://github.com/snpkhy/social_network) | AI-powered messenger — real-time chat with AI | TypeScript · React |
+| 🩺 **[medboard](https://github.com/snpkhy/medboard)** | Ecosystem for the medical field: job marketplace for medical workers, Telegram bot and a testing platform for med students — built solo | TypeScript · React |
+| 🛡️ **[phishing-detector](https://github.com/vovikLXUS/phishing-detector)** | Browser extension + service that scans emails for phishing with algorithmic checks + local LLM, 90–95% accuracy · *team lead* | Python · FastAPI · Ollama |
+| 💬 **social_network** | AI-first messenger — *work in progress* | TypeScript · NestJS · WebSockets |
+| 🎵 **[track-manager](https://github.com/snpkhy/track-manager)** | Music platform with search, filters, CRUD and playback | React · Apollo GraphQL · Zustand |
 
 ---
 
-<p align="center"><i>📫 Reach me on <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283">LinkedIn</a> — open to Product Engineer / full-stack opportunities.</i></p>
+### `$ cat stack.txt`
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,bun,go,py,dotnet,graphql&theme=dark&perline=11" alt="languages and frameworks"/><br/>
+  <img src="https://skillicons.dev/icons?i=postgres,redis,mongodb,prisma,docker,kubernetes,gcp,nginx,vite,tailwind,git&theme=dark&perline=11" alt="data and infra"/>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Claude%20Code-daily%20driver-7c3aed?style=flat-square&labelColor=1c1f3a" alt="Claude Code"/>
+  <img src="https://img.shields.io/badge/Codex%20CLI-1c1f3a?style=flat-square" alt="Codex CLI"/>
+  <img src="https://img.shields.io/badge/Cursor-1c1f3a?style=flat-square" alt="Cursor"/>
+  <img src="https://img.shields.io/badge/OpenAI%20%2F%20Gemini%20API-1c1f3a?style=flat-square" alt="LLM APIs"/>
+  <img src="https://img.shields.io/badge/Ollama-1c1f3a?style=flat-square" alt="Ollama"/>
+  <img src="https://img.shields.io/badge/n8n-1c1f3a?style=flat-square" alt="n8n"/>
+</p>
+
+---
+
+### `$ git streak`
+
+<p align="center">
+  <img src="https://streak-stats.demolab.com?user=snpkhy&background=1C1F3A&border=4A4D6B&stroke=4A4D6B&ring=A78BFA&fire=A78BFA&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=A78BFA&sideLabels=C4B5FD&dates=8B8FB0&border_radius=12&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub streak" width="49%"/>
+  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/stats.svg" alt="GitHub stats" width="49%"/>
+</p>
+
+<p align="center">
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=snpkhy&bg_color=1c1f3a&color=c4b5fd&line=7c3aed&point=ffffff&area=true&area_color=7c3aed&hide_border=true&radius=12&title_color=a78bfa" alt="contribution graph" width="100%"/>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/snake-dark.svg"/>
+    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/snake.svg" alt="snake eating my contributions"/>
+  </picture>
+</p>
+
+---
+
+<p align="center">
+  <img src="./assets/footer.svg" alt="claude &quot;what's next?&quot; — building AI-native products that people actually use; open to new opportunities" width="100%"/>
+</p>
+
+<p align="center">
+  <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283">LinkedIn</a> ·
+  <a href="https://t.me/snpkhy">Telegram</a> ·
+  <a href="mailto:vlad.sapozhnyk@gmail.com">vlad.sapozhnyk@gmail.com</a>
+</p>
