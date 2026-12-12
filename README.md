@@ -19,7 +19,6 @@
 const vlad = {
   role:      "AI-native Product Engineer",
   based:     "Kyiv, Ukraine 🇺🇦",
-  now:       ["Covent IT — AI Fullstack Engineer", "Inkitt — Recommendations (Galatea · Inkitt · CandyJar)"],
   studying:  "BSc Software Engineering @ Taras Shevchenko National University of Kyiv",
   workflow:  ["Claude Code", "custom skills", "sub-agents", "spec-driven dev", "multi-agent orchestration"],
   optimises: "for outcomes, not lines of code",
