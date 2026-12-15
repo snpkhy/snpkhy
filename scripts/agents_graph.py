@@ -4,19 +4,20 @@ sub-agents sweep the contribution grid in parallel and light up each day as they
 pass, while a terminal log reports each agent's result. Loops forever.
 
 Usage:
-  GH_TOKEN=... python3 scripts/agents_graph.py <login> <out.svg>
-  python3 scripts/agents_graph.py --demo <out.svg>      # fake data, for previewing
+  GH_TOKEN=... python3 scripts/agents_graph.py <login> <out.svg> [--theme light]
+  python3 scripts/agents_graph.py --demo <out.svg> [--theme light]   # fake data, for previewing
 
 Standard library only. Text uses a bundled JetBrains Mono subset (OFL, see
 scripts/fonts/OFL.txt), embedded so it renders the same on every OS.
 """
-import base64
 import datetime as dt
 import json
 import os
 import random
 import sys
 import urllib.request
+
+from svgkit import asterisk, font_css, palette, theme_arg
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -27,11 +28,10 @@ STEP = 0.045                          # seconds per cell
 T0 = 0.8                              # agents start
 LOOP = 15.0                           # full cycle length
 
-C = dict(bg0="#1c1f3a", bg1="#14162b", border="#4a4d6b", rule="#2e3152", dim="#8b8fb0", faint="#5d6185",
-         white="#ffffff", violet="#a78bfa", lav="#c4b5fd", green="#86efac", orange="#e8956a", cell="#23264a")
-LEVEL = {"NONE": None, "FIRST_QUARTILE": "#3f327f", "SECOND_QUARTILE": "#6d28d9",
-         "THIRD_QUARTILE": "#8b5cf6", "FOURTH_QUARTILE": "#c4b5fd"}
-AGENTS = [("explore", C["orange"]), ("build", "#f0b27a"), ("ship", "#f7c9a6")]
+C = {}       # palette, set in main
+LEVEL_KEYS = ("FIRST_QUARTILE", "SECOND_QUARTILE", "THIRD_QUARTILE", "FOURTH_QUARTILE")
+AGENT_NAMES = ("explore", "build", "ship")
+
 
 QUERY = """
 query($login: String!) {
@@ -83,16 +83,6 @@ def demo():
     return weeks, total
 
 
-def font_css():
-    out = []
-    for w in (400, 700):
-        with open(os.path.join(HERE, "fonts", f"jbm-{w}.woff2"), "rb") as f:
-            b64 = base64.b64encode(f.read()).decode()
-        out.append(f"@font-face{{font-family:'JBM';font-weight:{w};"
-                   f"src:url(data:font/woff2;base64,{b64}) format('woff2')}}")
-    return "".join(out)
-
-
 def lb(t):
     return f"loop.begin+{t:.2f}s"
 
@@ -103,13 +93,6 @@ def reveal(t, until=None):
     if until is not None:
         s += f'<set attributeName="opacity" to="0" begin="{lb(until)}"/>'
     return s + '<set attributeName="opacity" to="0" begin="loop.begin"/>'
-
-
-def asterisk(color, size=5.5):
-    rays = "".join(f'<line x1="0" y1="-{size}" x2="0" y2="{size}" transform="rotate({r})"/>' for r in (0, 45, 90, 135))
-    return (f'<g stroke="{color}" stroke-width="2" stroke-linecap="round"><g>{rays}'
-            f'<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="1.1s" '
-            f'repeatCount="indefinite"/></g></g>')
 
 
 def render(login, weeks, total):
@@ -128,12 +111,12 @@ def render(login, weeks, total):
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
              f'aria-label="{login}: {total} contributions in the last year, built by three AI sub-agents">',
              f'<title>{login}: {total} contributions in the last year</title>',
-             f"<style>{font_css()}text{{font-family:'JBM',ui-monospace,Menlo,Consolas,monospace;white-space:pre}}</style>",
+             f"<style>{font_css()}</style>",
              f'<rect width="0" height="0"><animate id="loop" attributeName="x" from="0" to="0" '
              f'begin="0s;loop.end" dur="{LOOP}s"/></rect>',
              f'<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{C["bg0"]}"/>'
              f'<stop offset="1" stop-color="{C["bg1"]}"/></linearGradient>'
-             f'<radialGradient id="halo"><stop offset="0" stop-color="{C["orange"]}" stop-opacity=".55"/>'
+             f'<radialGradient id="halo"><stop offset="0" stop-color="{C["orange"]}" stop-opacity=".5"/>'
              f'<stop offset="1" stop-color="{C["orange"]}" stop-opacity="0"/></radialGradient></defs>',
              f'<rect width="{W}" height="{H}" rx="16" fill="url(#bg)"/>',
              f'<rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="15.5" fill="none" stroke="{C["border"]}"/>',
@@ -167,19 +150,20 @@ def render(login, weeks, total):
         path = "M" + " L".join(f"{cx(c):.1f},{cy(r):.1f}" for c, r in order)
         dur = (len(order) - 1) * STEP
         t_end.append(T0 + dur)
+        agent_col = (C["orange"], C["orange2"], C["orange3"])[ai]
         day_at = {(c, r): T0 + i * STEP for i, (c, r) in enumerate(order)}
         for c in band:
             for d in weeks[c]:
                 r = d[1]
                 x, y = GX + c * PITCH, GY + r * PITCH
                 cells.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" fill="{C["cell"]}"/>')
-                color = LEVEL.get(d[3])
+                color = C["levels"][LEVEL_KEYS.index(d[3])] if d[3] in LEVEL_KEYS else None
                 if color:
                     t = day_at[(c, r)]
                     lit.append(f'<rect x="{x}" y="{y}" width="{CELL}" height="{CELL}" rx="2.5" fill="{color}" opacity="0">'
-                               f'{reveal(t)}<animate attributeName="fill" values="#ffffff;{color}" dur=".5s" '
+                               f'{reveal(t)}<animate attributeName="fill" values="{agent_col};{color}" dur=".6s" '
                                f'begin="{lb(t)}" fill="freeze"/></rect>')
-        name, col = AGENTS[ai]
+        name, col = AGENT_NAMES[ai], agent_col
         sprite = (f'<g opacity="0">{reveal(T0 - 0.15, T0 + dur + 0.25)}'
                   f'<g><animateMotion path="{path}" begin="{lb(T0)}" dur="{dur:.2f}s" fill="freeze"/>'
                   f'<circle r="13" fill="url(#halo)"/>{asterisk(col)}</g></g>')
@@ -194,14 +178,14 @@ def render(login, weeks, total):
     # terminal log
     ly, lh, X = 222, 20, 32
     for ai, band in enumerate(bands):
-        name, col = AGENTS[ai]
+        name, col = AGENT_NAMES[ai], (C["orange"], C["orange2"], C["orange3"])[ai]
         days = [d for c in band for d in weeks[c]]
         n = sum(d[2] for d in days)
         a = dt.date.fromisoformat(days[0][0]).strftime("%b %Y")
         b = dt.date.fromisoformat(days[-1][0]).strftime("%b %Y")
         y = ly + ai * lh
         head = (f'<text x="{X + 22}" y="{y}" font-size="13" fill="{C["dim"]}">'
-                f'<tspan fill="{C["white"]}" font-weight="700">agent-{ai+1}</tspan>'
+                f'<tspan fill="{C["strong"]}" font-weight="700">agent-{ai+1}</tspan>'
                 f'<tspan fill="{C["faint"]}"> ({name})</tspan></text>'
                 f'<text x="{X + 200}" y="{y}" font-size="13" fill="{C["dim"]}">{a} – {b}</text>')
         running = (f'<g opacity="0">{reveal(T0 - 0.15, t_end[ai] + 0.2)}'
@@ -217,13 +201,14 @@ def render(login, weeks, total):
     parts.append(f'<g opacity="0">{reveal(t_done)}'
                  f'<g transform="translate({X + 7} {sy - 4.5})">{asterisk(C["violet"], 4.5)}</g>'
                  f'<text x="{X + 22}" y="{sy}" font-size="13" fill="{C["dim"]}">Done in {t_done - T0:.1f}s · '
-                 f'<tspan fill="{C["white"]}" font-weight="700">{total:,}</tspan> contributions in the last year · '
+                 f'<tspan fill="{C["strong"]}" font-weight="700">{total:,}</tspan> contributions in the last year · '
                  f'3 agents, 0 merge conflicts</text></g>')
     parts.append("</svg>")
     return "".join(parts)
 
 
 if __name__ == "__main__":
+    C.update(palette(theme_arg(sys.argv)))
     if sys.argv[1] == "--demo":
         login, out = "snpkhy", sys.argv[2]
         weeks, total = demo()
