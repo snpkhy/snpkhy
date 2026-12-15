@@ -1,6 +1,6 @@
 name: Profile cards
 
-# Builds the snake, GitHub stats card and activity graph and publishes them to the `output` branch,
+# Builds the agents graph, GitHub stats card and activity graph and publishes them to the `output` branch,
 # so the README never depends on rate-limited public card services.
 on:
   schedule:
@@ -28,13 +28,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
         run: python3 scripts/activity_graph.py "${{ github.repository_owner }}" dist/activity.svg 31
 
-      - name: Snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake.svg?color_snake=#7c3aed&color_dots=#ebedf0,#ddd6fe,#c4b5fd,#a78bfa,#7c3aed
-            dist/snake-dark.svg?palette=github-dark&color_snake=#c4b5fd&color_dots=#23264a,#3b2f6b,#5b3fb0,#8b5cf6,#c4b5fd
+      - name: Agents graph
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+        run: python3 scripts/agents_graph.py "${{ github.repository_owner }}" dist/agents.svg
 
       - name: Stats card
         uses: stats-organization/github-readme-stats-action@v2

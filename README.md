@@ -78,10 +78,7 @@ const vlad = {
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/snake-dark.svg"/>
-    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/snake.svg" alt="snake eating my contributions"/>
-  </picture>
+  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/agents.svg" alt="three Claude sub-agents building my contribution graph for the last year" width="100%"/>
 </p>
 
 ---
