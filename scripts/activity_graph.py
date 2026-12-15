@@ -2,8 +2,8 @@
 """Render a daily-contributions area chart as an animated SVG.
 
 Usage:
-  GH_TOKEN=... python3 scripts/activity_graph.py <login> <out.svg> [days]
-  python3 scripts/activity_graph.py --demo <out.svg>      # fake data, for previewing
+  GH_TOKEN=... python3 scripts/activity_graph.py <login> <out.svg> [days] [--theme light]
+  python3 scripts/activity_graph.py --demo <out.svg> [--theme light]   # fake data, for previewing
 
 Standard library only, so it runs on a bare GitHub Actions runner.
 """
@@ -16,9 +16,9 @@ import urllib.request
 
 W, H = 900, 300
 PAD_L, PAD_R, PAD_T, PAD_B = 56, 32, 70, 46
-BG0, BG1, BORDER, GRID = "#1c1f3a", "#14162b", "#4a4d6b", "#2a2d4d"
-LINE, AREA, DOT, TITLE, LABEL, ACCENT = "#a78bfa", "#7c3aed", "#ffffff", "#a78bfa", "#8b8fb0", "#c4b5fd"
-FONT = "'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"
+from svgkit import font_css, palette, theme_arg
+
+THEME = "dark"
 
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -80,6 +80,9 @@ def nice_max(v):
 
 
 def render(login, pts):
+    P = palette(THEME)
+    BG0, BG1, BORDER, GRID = P["bg0"], P["bg1"], P["border"], P["grid"]
+    LINE, AREA, DOT, TITLE, LABEL, ACCENT = P["violet"], P["deep"], P["strong"], P["violet"], P["dim"], P["lav"]
     n = len(pts)
     counts = [c for _, c in pts]
     total, peak = sum(counts), max(counts)
@@ -94,10 +97,10 @@ def render(login, pts):
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
            f'aria-label="{login}: {total} contributions in the last {n} days">',
            f'<title>{login}: {total} contributions in the last {n} days</title>',
-           f'<style>text{{font-family:{FONT}}}</style><defs>'
+           f'<style>{font_css()}</style><defs>'
            f'<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{BG0}"/>'
            f'<stop offset="1" stop-color="{BG1}"/></linearGradient>'
-           f'<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{AREA}" stop-opacity=".55"/>'
+           f'<linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{AREA}" stop-opacity="{".55" if THEME == "dark" else ".35"}"/>'
            f'<stop offset="1" stop-color="{AREA}" stop-opacity="0"/></linearGradient>'
            f'<linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{AREA}"/>'
            f'<stop offset=".6" stop-color="{LINE}"/><stop offset="1" stop-color="{ACCENT}"/></linearGradient>'
@@ -111,8 +114,8 @@ def render(login, pts):
            f'<text x="{PAD_L - 24}" y="36" font-size="16" font-weight="700" fill="{TITLE}">$ git activity '
            f'<tspan fill="{LABEL}" font-weight="400">--days={n}</tspan></text>',
            f'<text x="{W - PAD_R}" y="36" font-size="13" text-anchor="end" fill="{LABEL}">'
-           f'<tspan fill="#ffffff" font-weight="700">{total}</tspan> contributions · peak '
-           f'<tspan fill="#ffffff" font-weight="700">{peak}</tspan>/day</text>']
+           f'<tspan fill="{DOT}" font-weight="700">{total}</tspan> contributions · peak '
+           f'<tspan fill="{DOT}" font-weight="700">{peak}</tspan>/day</text>']
 
     for k in range(5):  # horizontal grid + y labels
         v = ymax * k / 4
@@ -149,6 +152,7 @@ def render(login, pts):
 
 
 if __name__ == "__main__":
+    THEME = theme_arg(sys.argv)
     if sys.argv[1] == "--demo":
         login, out, pts = "snpkhy", sys.argv[2], demo(31)
     else:

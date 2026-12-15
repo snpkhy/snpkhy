@@ -1,10 +1,11 @@
 name: Profile cards
 
-# Builds the agents graph, GitHub stats card and activity graph and publishes them to the `output` branch,
-# so the README never depends on rate-limited public card services.
+# Builds the live README cards (now, languages, activity, agents graph, GitHub stats) in dark and
+# light versions and publishes them to the `output` branch, so the README never depends on
+# rate-limited public card services.
 on:
   schedule:
-    - cron: "17 */12 * * *"
+    - cron: "17 */4 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -20,31 +21,44 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      # GITHUB_TOKEN sees public activity only. For private contributions, add a PAT
+      # (scopes: repo, read:user) as the GH_STATS_TOKEN repository secret.
+      GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+      LOGIN: ${{ github.repository_owner }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Activity graph
-        env:
-          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python3 scripts/activity_graph.py "${{ github.repository_owner }}" dist/activity.svg 31
+      - name: Build cards (dark + light)
+        run: |
+          for theme in dark light; do
+            sfx=$([ "$theme" = light ] && echo "-light" || true)
+            python3 scripts/now_card.py      "$LOGIN" "dist/now$sfx.svg"      --theme "$theme"
+            python3 scripts/langs_card.py    "$LOGIN" "dist/langs$sfx.svg"    --theme "$theme"
+            python3 scripts/activity_graph.py "$LOGIN" "dist/activity$sfx.svg" 31 --theme "$theme"
+            python3 scripts/agents_graph.py  "$LOGIN" "dist/agents$sfx.svg"   --theme "$theme"
+          done
 
-      - name: Agents graph
-        env:
-          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
-        run: python3 scripts/agents_graph.py "${{ github.repository_owner }}" dist/agents.svg
-
-      - name: Stats card
+      - name: Stats card (dark)
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: stats
           path: dist/stats.svg
           # Fail the run instead of publishing an error card, so the last good card stays up.
           fail_on_error: true
-          # GITHUB_TOKEN sees public activity only. For private contributions, add a PAT
-          # (scopes: repo, read:user) as the GH_STATS_TOKEN repository secret.
-          token: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          token: ${{ env.GH_TOKEN }}
           options: >-
             username=${{ github.repository_owner }}&show_icons=true&card_width=495&include_all_commits=true&border_radius=12&bg_color=1c1f3a&title_color=a78bfa&text_color=e6e7f0&icon_color=a78bfa&border_color=4a4d6b&ring_color=a78bfa
+
+      - name: Stats card (light)
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          path: dist/stats-light.svg
+          fail_on_error: true
+          token: ${{ env.GH_TOKEN }}
+          options: >-
+            username=${{ github.repository_owner }}&show_icons=true&card_width=495&include_all_commits=true&border_radius=12&bg_color=ffffff&title_color=7c3aed&text_color=1c1f3a&icon_color=7c3aed&border_color=d9d4f2&ring_color=7c3aed
 
       - name: Publish to `output` branch
         uses: crazy-max/ghaction-github-pages@v4
