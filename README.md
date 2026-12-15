@@ -63,10 +63,12 @@ const vlad = {
 
 | Project | What it is | Stack |
 |---|---|---|
-| 🩺 **[medboard](https://github.com/snpkhy/medboard)** | Ecosystem for the medical field: job marketplace for medical workers, Telegram bot and a testing platform for med students — built solo | TypeScript · React |
+| 🔥 **[heatmap](https://github.com/snpkhy/heatmap)** | Motion detection and activity heatmaps for surveillance video: 30 hand-written image-processing methods in 8 pipelines, no ML · synthetic scenes with exact ground truth | Go · Python · React |
+| 🛰️ **[hotspot-harmony](https://github.com/VitaliiFoX/hotspot-harmony)** | One comparable record of satellite fire hotspots since 2000 (MODIS + VIIRS) and a burning calendar for any area on a globe · *NASA Space Apps 2026, team* · [demo](https://hotspot-harmony.vlad-sapozhnyk.workers.dev) | Python · TypeScript · React |
+| 💬 **[social_network](https://github.com/snpkhy/social_network)** | Telegram-style messenger: E2EE chats, voice and video notes, reactions, WebRTC calls · Next.js web + Expo client · *team, in progress* | NestJS · Next.js · Expo · Socket.IO |
+| 🩺 **[medboard](https://github.com/snpkhy/medboard)** | Job platform for medical workers: Nx monorepo, DDD + SOLID API, Feature-Sliced web, agent-ready docs (AGENTS.md, ADRs) · *built solo* | NestJS · GraphQL · Next.js · Prisma |
+| 🗜️ **[cryptarc](https://github.com/vovikLXUS/cryptarc)** | Encrypting file archiver: Huffman, LZSS, LZW, BWT, arithmetic and Deflate from scratch, AES-256-GCM container · *team* | C# · .NET · Avalonia |
 | 🛡️ **[phishing-detector](https://github.com/vovikLXUS/phishing-detector)** | Browser extension + service that scans emails for phishing with algorithmic checks + local LLM, 90–95% accuracy · *team lead* | Python · FastAPI · Ollama |
-| 💬 **social_network** | AI-first messenger — *work in progress* | TypeScript · NestJS · WebSockets |
-| 🎵 **[track-manager](https://github.com/snpkhy/track-manager)** | Music platform with search, filters, CRUD and playback | React · Apollo GraphQL · Zustand |
 
 ---
 
