@@ -74,14 +74,11 @@ const vlad = {
 </p>
 
 <p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=snpkhy&bg_color=1c1f3a&color=c4b5fd&line=7c3aed&point=ffffff&area=true&area_color=7c3aed&hide_border=true&radius=12&title_color=a78bfa" alt="contribution graph" width="100%"/>
+  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/activity.svg" alt="contribution activity, last 31 days" width="100%"/>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/snake-dark.svg"/>
-    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/snake.svg" alt="snake eating my contributions"/>
-  </picture>
+  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/agents.svg" alt="three Claude sub-agents building my contribution graph for the last year" width="100%"/>
 </p>
 
 ---
