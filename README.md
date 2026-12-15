@@ -1,10 +1,14 @@
 <p align="center">
-  <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283">
+  <a href="https://snpkhy.github.io/snpkhy/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/header-light.svg"/>
     <img src="./assets/header.svg" alt="claude &quot;who is vlad?&quot; — Vlad Sapozhnyk, AI-native Product Engineer" width="100%"/>
+  </picture>
   </a>
 </p>
 
 <p align="center">
+  <a href="https://snpkhy.github.io/snpkhy/"><img src="https://img.shields.io/badge/try_it-vlad.sh_terminal-7c3aed?style=for-the-badge&labelColor=1c1f3a" alt="Try my interactive terminal"/></a>
   <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283"><img src="https://img.shields.io/badge/LinkedIn-1c1f3a?style=for-the-badge&logo=linkedin&logoColor=a78bfa" alt="LinkedIn"/></a>
   <a href="https://t.me/snpkhy"><img src="https://img.shields.io/badge/Telegram-1c1f3a?style=for-the-badge&logo=telegram&logoColor=a78bfa" alt="Telegram"/></a>
   <a href="mailto:vlad.sapozhnyk@gmail.com"><img src="https://img.shields.io/badge/Email-1c1f3a?style=for-the-badge&logo=gmail&logoColor=a78bfa" alt="Email"/></a>
@@ -26,6 +30,15 @@ const vlad = {
 };
 ```
 
+### `$ git log --graph --oneline --all`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/career-light.svg"/>
+    <img src="./assets/career.svg" alt="My career as a git graph: I.C.E., OBRIO by Genesis, Inkitt and Covent IT" width="100%"/>
+  </picture>
+</p>
+
 ### `$ git log --oneline --impact`
 
 | Where | Impact |
@@ -36,6 +49,15 @@ const vlad = {
 | 🏆 **Competitions** | 🥇 SoftServe 2023 · 🥈 Kyiv Regional 2024 |
 
 ---
+
+### `$ claude /now`
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/now-light.svg"/>
+    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/now.svg" alt="What I'm shipping right now: latest commits across my repos" width="100%"/>
+  </picture>
+</p>
 
 ### `$ ls ~/projects`
 
@@ -51,8 +73,14 @@ const vlad = {
 ### `$ cat stack.txt`
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,bun,go,py,dotnet,graphql&theme=dark&perline=11" alt="languages and frameworks"/><br/>
-  <img src="https://skillicons.dev/icons?i=postgres,redis,mongodb,prisma,docker,kubernetes,gcp,nginx,vite,tailwind,git&theme=dark&perline=11" alt="data and infra"/>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,bun,go,py,dotnet,graphql&theme=light&perline=11"/>
+    <img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,bun,go,py,dotnet,graphql&theme=dark&perline=11" alt="languages and frameworks" />
+  </picture><br/>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=postgres,redis,mongodb,prisma,docker,kubernetes,gcp,nginx,vite,tailwind,git&theme=light&perline=11"/>
+    <img src="https://skillicons.dev/icons?i=postgres,redis,mongodb,prisma,docker,kubernetes,gcp,nginx,vite,tailwind,git&theme=dark&perline=11" alt="data and infra" />
+  </picture>
 </p>
 
 <p align="center">
@@ -64,30 +92,55 @@ const vlad = {
   <img src="https://img.shields.io/badge/n8n-1c1f3a?style=flat-square" alt="n8n"/>
 </p>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/langs-light.svg"/>
+    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/langs.svg" alt="Languages across my repositories, tokei-style" width="100%"/>
+  </picture>
+</p>
+
 ---
 
 ### `$ git streak`
 
 <p align="center">
-  <img src="https://streak-stats.demolab.com?user=snpkhy&background=1C1F3A&border=4A4D6B&stroke=4A4D6B&ring=A78BFA&fire=A78BFA&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=A78BFA&sideLabels=C4B5FD&dates=8B8FB0&border_radius=12&date_format=M%20j%5B%2C%20Y%5D" alt="GitHub streak" width="49%"/>
-  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/stats.svg" alt="GitHub stats" width="49%"/>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://streak-stats.demolab.com?user=snpkhy&border_radius=12&date_format=M%20j%5B%2C%20Y%5D&background=FFFFFF&border=D9D4F2&stroke=D9D4F2&ring=7C3AED&fire=7C3AED&currStreakNum=1C1F3A&sideNums=1C1F3A&currStreakLabel=7C3AED&sideLabels=6D28D9&dates=5B5F7E"/>
+    <img src="https://streak-stats.demolab.com?user=snpkhy&border_radius=12&date_format=M%20j%5B%2C%20Y%5D&background=1C1F3A&border=4A4D6B&stroke=4A4D6B&ring=A78BFA&fire=A78BFA&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=A78BFA&sideLabels=C4B5FD&dates=8B8FB0" alt="GitHub streak" width="49%"/>
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/stats-light.svg"/>
+    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/stats.svg" alt="GitHub stats" width="49%"/>
+  </picture>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/activity.svg" alt="contribution activity, last 31 days" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/activity-light.svg"/>
+    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/activity.svg" alt="contribution activity, last 31 days" width="100%"/>
+  </picture>
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/agents.svg" alt="three Claude sub-agents building my contribution graph for the last year" width="100%"/>
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/snpkhy/snpkhy/output/agents-light.svg"/>
+    <img src="https://raw.githubusercontent.com/snpkhy/snpkhy/output/agents.svg" alt="three Claude sub-agents building my contribution graph for the last year" width="100%"/>
+  </picture>
 </p>
 
 ---
 
 <p align="center">
-  <img src="./assets/footer.svg" alt="claude &quot;what's next?&quot; — building AI-native products that people actually use; open to new opportunities" width="100%"/>
+  <a href="https://snpkhy.github.io/snpkhy/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg"/>
+    <img src="./assets/footer.svg" alt="claude &quot;what&#39;s next?&quot; — building AI-native products that people actually use; open to new opportunities" width="100%"/>
+  </picture>
+  </a>
 </p>
 
 <p align="center">
+  <a href="https://snpkhy.github.io/snpkhy/">vlad.sh terminal</a> ·
   <a href="https://linkedin.com/in/vlad-sapozhnyk-38a251283">LinkedIn</a> ·
   <a href="https://t.me/snpkhy">Telegram</a> ·
   <a href="mailto:vlad.sapozhnyk@gmail.com">vlad.sapozhnyk@gmail.com</a>
